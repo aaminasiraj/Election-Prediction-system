@@ -1,16 +1,29 @@
 seats = [
-    {"seat_name": "Chandni Chowk", "bjp_vs": 52.94, "congress_vs": 29.67, "aap_vs": 14.74, "bsp_vs": 0.92, "others_vs": 1.73, "winner24": "BJP"},
-    {"seat_name": "North East Delhi", "bjp_vs": 53.90, "congress_vs": 28.85, "aap_vs": 13.06, "bsp_vs": 2.59, "others_vs": 1.60, "winner24": "BJP"},
-    {"seat_name": "East Delhi", "bjp_vs": 55.35, "congress_vs": 24.24, "aap_vs": 17.44, "bsp_vs": 1.52, "others_vs": 1.45, "winner24": "BJP"},
-    {"seat_name": "New Delhi", "bjp_vs": 54.77, "congress_vs": 26.91, "aap_vs": 16.33, "bsp_vs": 0, "others_vs": 1.99, "winner24": "BJP"},
-    {"seat_name": "North West Delhi", "bjp_vs": 60.49, "congress_vs": 16.88, "aap_vs": 21.01, "bsp_vs": 0, "others_vs": 1.62, "winner24": "BJP"},
-    {"seat_name": "West Delhi", "bjp_vs": 60.05, "congress_vs": 19.92, "aap_vs": 17.47, "bsp_vs": 0.92, "others_vs": 1.64, "winner24": "BJP"},
-    {"seat_name": "South Delhi", "bjp_vs": 56.58, "congress_vs": 13.56, "aap_vs": 26.35, "bsp_vs": 1.22, "others_vs": 2.29, "winner24": "BJP"},
+    {"seat_name": "Chandni Chowk", "bjp_vs": 52.94, "congress_vs": 29.67, "aap_vs": 14.74, "india_parties": ["congress_vs", "aap_vs"], "winner24": "BJP"},
+    {"seat_name": "North East Delhi", "bjp_vs": 53.90, "congress_vs": 28.85, "aap_vs": 13.06, "india_parties": ["congress_vs", "aap_vs"], "winner24": "BJP"},
+    {"seat_name": "East Delhi", "bjp_vs": 55.35, "congress_vs": 24.24, "aap_vs": 17.44, "india_parties": ["congress_vs", "aap_vs"], "winner24": "BJP"},
+    {"seat_name": "New Delhi", "bjp_vs": 54.77, "congress_vs": 26.91, "aap_vs": 16.33, "india_parties": ["congress_vs", "aap_vs"], "winner24": "BJP"},
+    {"seat_name": "North West Delhi", "bjp_vs": 60.49, "congress_vs": 16.88, "aap_vs": 21.01, "india_parties": ["congress_vs", "aap_vs"], "winner24": "BJP"},
+    {"seat_name": "West Delhi", "bjp_vs": 60.05, "congress_vs": 19.92, "aap_vs": 17.47, "india_parties": ["congress_vs", "aap_vs"], "winner24": "BJP"},
+    {"seat_name": "South Delhi", "bjp_vs": 56.58, "congress_vs": 13.56, "aap_vs": 26.35, "india_parties": ["congress_vs", "aap_vs"], "winner24": "BJP"},
+        {"seat_name": "Allahabad", "bjp_vs": 56.1, "sp_vs": 35.2, "india_parties": ["sp_vs"], "winner24": "INDIA"},
+    {"seat_name": "Amethi", "bjp_vs": 49.9, "congress_vs": 44.0, "india_parties": ["congress_vs"], "winner24": "INDIA"},
+    {"seat_name": "Azamgarh", "bjp_vs": 35.4, "sp_vs": 60.8, "india_parties": ["sp_vs"], "winner24": "INDIA"},
+    {"seat_name": "Badaun", "bjp_vs": 47.7, "sp_vs": 46.0, "india_parties": ["sp_vs"], "winner24": "INDIA"},
+    {"seat_name": "Bahraich", "bjp_vs": 53.9, "sp_vs": 40.7, "india_parties": ["sp_vs"], "winner24": "BJP"},
+    {"seat_name": "Ballia", "bjp_vs": 47.9, "sp_vs": 46.3, "india_parties": ["sp_vs"], "winner24": "INDIA"},
+    {"seat_name": "Banda", "bjp_vs": 47.1, "sp_vs": 41.3, "india_parties": ["sp_vs"], "winner24": "INDIA"},
+    {"seat_name": "Barabanki", "bjp_vs": 46.7, "sp_vs": 37.1, "india_parties": ["sp_vs"], "winner24": "INDIA"},
+    {"seat_name": "Bareilly", "bjp_vs": 53.1, "sp_vs": 37.4, "india_parties": ["sp_vs"], "winner24": "BJP"},
+    {"seat_name": "Chandauli", "bjp_vs": 47.6, "sp_vs": 46.3, "india_parties": ["sp_vs"], "winner24": "INDIA"},
 ]
 
+
 def india_share(seat):
-    indiablock_vs = round(seat["congress_vs"] + seat["aap_vs"], 2)
-    return indiablock_vs
+    total = 0
+    for party in seat["india_parties"]:
+        total = total + seat[party]
+    return round(total, 2)
 
 def winner(seat):
     if seat["bjp_vs"] > india_share(seat):
