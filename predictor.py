@@ -27,7 +27,10 @@ def india_share(seat):
 
 def winner(seat):
     if seat["bjp_vs"] > india_share(seat):
-        return "BJP"
+        if 0 >= abs(float(seat["bjp_vs"] - india_share(seat))) >= 2:
+            return "TOSS-UP"
+        else:
+            return "BJP"
     else:
         return "INDIA"
 
@@ -45,6 +48,8 @@ for seat in seats:
     elif result == "INDIA":
         print("INDIA wins in", seat["seat_name"])
         countindia = countindia + 1
+    elif result == "TOSS-UP":
+        print("TOSS-UP situation for the seat",seat["seat_name"])
     if is_correct(seat, result):
         countwins = countwins + 1
     
