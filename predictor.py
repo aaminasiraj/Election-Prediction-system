@@ -26,11 +26,10 @@ def india_share(seat):
     return round(total, 2)
 
 def winner(seat):
+    if abs(seat["bjp_vs"] - india_share(seat)) <= 2:
+        return "TOSS-UP"
     if seat["bjp_vs"] > india_share(seat):
-        if 0 >= abs(float(seat["bjp_vs"] - india_share(seat))) >= 2:
-            return "TOSS-UP"
-        else:
-            return "BJP"
+        return "BJP"
     else:
         return "INDIA"
 
