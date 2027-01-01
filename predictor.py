@@ -55,4 +55,4 @@ for seat in seats:
         countwins = countwins + 1
     
 print("BJP:", countbjp, "\n"+"INDIA:" ,countindia, "\nTOSS-UP:", counttoss )
-print("correct:", countwins, "out of", len(seats) )
+print("correct:", countwins, "out of", len(seats) - counttoss )
