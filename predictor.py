@@ -39,6 +39,7 @@ def is_correct(seat,result):
 countbjp = 0
 countindia = 0
 countwins = 0
+counttoss = 0
 for seat in seats:
     result = winner(seat)
     if result == "BJP":
@@ -49,8 +50,9 @@ for seat in seats:
         countindia = countindia + 1
     elif result == "TOSS-UP":
         print("TOSS-UP situation for the seat",seat["seat_name"])
+        counttoss = counttoss + 1
     if is_correct(seat, result):
         countwins = countwins + 1
     
-print("BJP:", countbjp, "\n"+"INDIA:" ,countindia )
+print("BJP:", countbjp, "\n"+"INDIA:" ,countindia, "\nTOSS-UP:", counttoss )
 print("correct:", countwins, "out of", len(seats) )
