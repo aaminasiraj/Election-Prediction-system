@@ -1,15 +1,18 @@
 import csv
 
-with open("seats.csv") as file:
-    reader = csv.DictReader(file)
-    seats = []
-    for row in reader:
-        row["bjp_vs"] = float(row["bjp_vs"])
-        row["india_parties"] = row["india_parties"].split(";")
-        for party in row["india_parties"]:
-            row[party] = float(row[party])
-        seats.append(row)
+def load_seats(filename):
+    with open(filename) as file:
+        reader = csv.DictReader(file)
+        seats = []
+        for row in reader:
+            row["bjp_vs"] = float(row["bjp_vs"])
+            row["india_parties"] = row["india_parties"].split(";")
+            for party in row["india_parties"]:
+                row[party] = float(row[party])
+            seats.append(row)
+        return seats
 
+seats = load_seats("seats.csv")
 
 def india_share(seat):
     total = 0
